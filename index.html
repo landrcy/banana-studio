@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Musa acuminata — Cavendish Banana 3D Botanical Studio</title>
-  <meta name="description" content="Photorealistic interactive 3D Cavendish Banana (Musa acuminata) with articulated peeling, radial botanical disassembly, live ripeness PBR shaders, and CAD blueprint view." />
+  <title>Musa acuminata — Photorealistic 3D Cavendish Banana Studio</title>
+  <meta name="description" content="Real 3D photogrammetry-scanned Cavendish Banana (Musa acuminata) with 2K PBR textures, studio HDRI lighting, articulated peeling, full botanical disassembly, and bunch view." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d12'/%3E%3Cpath d='M42 12c2 14-5 31-24 38-3 1-5-1-3-4 12-9 19-21 19-33 0-3 7-4 8-1z' fill='%23f2c836'/%3E%3Cpath d='M38 11l4-3 3 4-4 3z' fill='%23593a1d'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="studio-mode">
+<body class="studio-dark">
   <main id="app" class="app-shell">
-    <canvas id="gl-canvas" aria-label="Interactive 3D Cavendish Banana model"></canvas>
+    <canvas id="gl-canvas" aria-label="Photorealistic 3D scanned Cavendish Banana"></canvas>
+
+    <div id="loader-overlay" class="loader-overlay">LOADING 2K PHOTOGRAMMETRY SCAN &amp; STUDIO HDRI...</div>
 
     <!-- Top Studio Header Bar -->
     <header class="top-bar">
@@ -18,21 +19,26 @@
         <div class="brand-row">
           <span class="brand-dot" aria-hidden="true"></span>
           <h1 class="brand-title">CAVENDISH BANANA</h1>
-          <span class="brand-latin">Musa acuminata</span>
+          <span class="brand-latin">Musa acuminata · 2K Photogrammetry</span>
         </div>
-        <p class="brand-sub">Photorealistic 3D Botanical Dissection · Drag to orbit · Scroll to zoom · Double-click to reset</p>
+        <p class="brand-sub">Real-Life 3D Scan + Macro Dissection · Drag to orbit · Scroll to zoom · Double-click to reset</p>
       </div>
 
       <div class="top-actions">
-        <div class="segmented" role="group" aria-label="Render mode">
-          <button id="btn-studio" type="button" class="seg-btn active">Studio</button>
+        <div class="segmented" role="group" aria-label="Specimen view">
+          <button id="btn-single" type="button" class="seg-btn active">Single</button>
+          <button id="btn-bunch" type="button" class="seg-btn">Full Bunch</button>
+        </div>
+        <div class="segmented" role="group" aria-label="Lighting studio mode">
+          <button id="btn-dark" type="button" class="seg-btn active">Dark</button>
+          <button id="btn-light" type="button" class="seg-btn">Daylight</button>
           <button id="btn-blueprint" type="button" class="seg-btn">Blueprint</button>
         </div>
         <button id="btn-spin" type="button" class="icon-btn active" title="Toggle Auto-Orbit (Space)">
           <span class="dot-live" aria-hidden="true"></span>
           <span>Orbit</span>
         </button>
-        <button id="btn-inspector-toggle" type="button" class="icon-btn active" title="Toggle Anatomical Layers Panel">
+        <button id="btn-inspector-toggle" type="button" class="icon-btn active" title="Toggle Anatomical Layers">
           <span>Anatomy</span>
         </button>
         <button id="btn-reset" type="button" class="icon-btn" title="Reset Camera &amp; State">
@@ -57,10 +63,10 @@
             <span class="swatch swatch-stem"></span>
             <span class="layer-text">
               <span class="layer-name">Woody Pedicel Stem</span>
-              <span class="layer-meta">Fibrous vascular crown · Snapped abscission cap</span>
+              <span class="layer-meta">3D-scanned fibrous stalk &amp; torn crown</span>
             </span>
           </button>
-          <button type="button" class="vis-btn" data-vis="0" aria-label="Toggle Woody Pedicel Stem visibility" title="Toggle visibility">On</button>
+          <button type="button" class="vis-btn" data-vis="0" aria-label="Toggle Pedicel Stem">On</button>
         </li>
 
         <li class="layer-item" data-part="1">
@@ -68,10 +74,10 @@
             <span class="swatch swatch-peel"></span>
             <span class="layer-text">
               <span class="layer-name">5 Exocarp Peel Petals</span>
-              <span class="layer-meta">Waxy pentagonal cuticle · Live melanosis spots</span>
+              <span class="layer-meta">2K photogrammetry skin · Normal + ARM</span>
             </span>
           </button>
-          <button type="button" class="vis-btn" data-vis="1" aria-label="Toggle Exocarp Peel visibility" title="Toggle visibility">On</button>
+          <button type="button" class="vis-btn" data-vis="1" aria-label="Toggle Exocarp Peel">On</button>
         </li>
 
         <li class="layer-item" data-part="2">
@@ -79,10 +85,10 @@
             <span class="swatch swatch-pith"></span>
             <span class="layer-text">
               <span class="layer-name">Spongy Endocarp Pith</span>
-              <span class="layer-meta">Fibrous cream inner peel lining &amp; torn edges</span>
+              <span class="layer-meta">Macro cellulose fibers &amp; double-walled rim</span>
             </span>
           </button>
-          <button type="button" class="vis-btn" data-vis="2" aria-label="Toggle Spongy Endocarp Pith visibility" title="Toggle visibility">On</button>
+          <button type="button" class="vis-btn" data-vis="2" aria-label="Toggle Endocarp Pith">On</button>
         </li>
 
         <li class="layer-item" data-part="3">
@@ -93,7 +99,7 @@
               <span class="layer-meta">Vascular nutrient strands ("banana strings")</span>
             </span>
           </button>
-          <button type="button" class="vis-btn" data-vis="3" aria-label="Toggle Phloem Bundles visibility" title="Toggle visibility">On</button>
+          <button type="button" class="vis-btn" data-vis="3" aria-label="Toggle Phloem Bundles">On</button>
         </li>
 
         <li class="layer-item" data-part="4">
@@ -101,10 +107,10 @@
             <span class="swatch swatch-flesh"></span>
             <span class="layer-text">
               <span class="layer-name">5 Carpel Fruit Slices</span>
-              <span class="layer-meta">3-carpel triradiate vascular star &amp; vestigial seeds</span>
+              <span class="layer-meta">Macro pulp &amp; 3-carpel slice photography</span>
             </span>
           </button>
-          <button type="button" class="vis-btn" data-vis="4" aria-label="Toggle Carpel Fruit Slices visibility" title="Toggle visibility">On</button>
+          <button type="button" class="vis-btn" data-vis="4" aria-label="Toggle Carpel Fruit Slices">On</button>
         </li>
 
         <li class="layer-item" data-part="5">
@@ -112,24 +118,24 @@
             <span class="swatch swatch-tip"></span>
             <span class="layer-text">
               <span class="layer-name">Dried Floral Perianth Tip</span>
-              <span class="layer-meta">Remnant calyx apex opposite pedicel crown</span>
+              <span class="layer-meta">3D-scanned dark shriveled calyx apex</span>
             </span>
           </button>
-          <button type="button" class="vis-btn" data-vis="5" aria-label="Toggle Floral Tip visibility" title="Toggle visibility">On</button>
+          <button type="button" class="vis-btn" data-vis="5" aria-label="Toggle Floral Tip">On</button>
         </li>
       </ul>
 
       <div id="part-detail" class="part-detail">
-        <div class="detail-badge" id="detail-badge">BOTANICAL SPEC</div>
-        <p id="detail-copy">Triploid AAA Cavendish cultivar — seedless parthenocarpic berry featuring 5 pentagonal exocarp ridges and 3 fused internal carpels.</p>
+        <div class="detail-badge" id="detail-badge">3D PHOTOGRAMMETRY SPEC</div>
+        <p id="detail-copy">Real CC0 3D-scanned Cavendish banana (Musa acuminata) with 2K photogrammetry diffuse, OpenGL normal, and ARM maps lit by a real studio HDRI.</p>
       </div>
     </aside>
 
     <!-- Bottom Floating Studio Dock -->
     <section class="bottom-dock" aria-label="Model controls">
       <div class="dock-top">
-        <span id="state-readout" class="state-readout">Intact · 5 Pentagonal Ridges · Waxy Cuticle · Woody Pedicel</span>
-        <div class="preset-row" role="group" aria-label="View presets">
+        <span id="state-readout" class="state-readout">Intact 3D Photogrammetry Scan · 5,860 Tris · 2K Diffuse / Normal / ARM</span>
+        <div id="preset-group" class="preset-row" role="group" aria-label="View presets">
           <button id="btn-whole" type="button" class="preset-btn active">Whole</button>
           <button id="btn-peeled" type="button" class="preset-btn">Peeled</button>
           <button id="btn-sliced" type="button" class="preset-btn">Sliced</button>
@@ -139,13 +145,13 @@
       </div>
 
       <div class="slider-grid">
-        <label class="slider-control">
+        <label id="peel-control" class="slider-control">
           <span class="slider-label">Peel</span>
           <input id="sl-peel" type="range" min="0" max="100" value="0" />
           <span id="val-peel" class="slider-val">0%</span>
         </label>
 
-        <label class="slider-control">
+        <label id="explode-control" class="slider-control">
           <span class="slider-label">Explode</span>
           <input id="sl-explode" type="range" min="0" max="100" value="0" />
           <span id="val-explode" class="slider-val">0%</span>
@@ -153,13 +159,13 @@
 
         <label class="slider-control">
           <span class="slider-label">Ripeness</span>
-          <input id="sl-ripe" type="range" min="0" max="100" value="54" />
+          <input id="sl-ripe" type="range" min="0" max="100" value="50" />
           <span id="val-ripe" class="slider-val slider-val-wide">Ripe</span>
         </label>
       </div>
     </section>
   </main>
 
-  <script src="app.js"></script>
+  <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

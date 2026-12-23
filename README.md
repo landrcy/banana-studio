@@ -1,13 +1,15 @@
-# Banana Studio — Interactive 3D Cavendish Banana (*Musa acuminata*)
+# Banana Studio — Photorealistic 3D Cavendish Banana (*Musa acuminata*)
 
 Live site: **https://landrcy.github.io/banana-studio/**
 
-A zero-dependency, pure-WebGL2 photorealistic 3D botanical dissection studio of a Cavendish banana (*Musa acuminata*).
+A real-life 3D photogrammetry-scanned Cavendish banana (*Musa acuminata*) built with **Three.js + TypeScript + Vite**, featuring physically based `MeshPhysicalMaterial` rendering, real studio HDRI lighting, articulated peeling, and full botanical disassembly.
 
-## Features
-- **Physically Calibrated Linear-Space PBR & Subsurface Scattering** — Custom GLSL ES 3.00 shader modeling waxy pentagonal exocarp cuticle pores, chlorophyll neck blush, ridge russeting, multi-scale melanosis sugar spots, spongy cream endocarp pith, warm translucent banana flesh, and fibrous woody pedicel bark.
-- **Articulated 5-Petal Peeling (`0–100%`)** — Smooth gravity-draped double-walled exocarp/endocarp petals with the woody pedicel dynamically riding on the curled petal tip.
-- **Full Botanical Disassembly (`0–100%`)** — Radially separates all 6 anatomical layers: woody pedicel stem, 5 peel petals, 5 spongy pith linings, 5 fibrous phloem bundles ("banana strings"), 5 fruit slices with iconic **3-carpel triradiate vascular stars & 6 vestigial seed ovules**, and the dried floral perianth tip.
-- **Anatomical Layers Inspector** — Click any layer to spotlight it in 3D with botanical notes, or toggle individual layers on/off.
-- **Live Ripeness Shader (`Green` → `Fresh` → `Ripe` → `Spotted` → `Overripe`)** — Real-time ripening across peel cuticle, neck blush, ridges, and melanosis spotting.
-- **Studio & Blueprint Modes** — Switch between dark macro-studio lighting and technical Prussian-blue botanical CAD view.
+## Highlights
+- **Real-Life 3D Photogrammetry Mesh & 2K PBR Textures:** Built from the CC0 Poly Haven *Bananas* 3D scan (`bananas_d` 5,860-tri single specimen + `bananas_bunch` 25,876-tri hand) with real 2K diffuse albedo, OpenGL normal map, and packed AO/roughness/metalness maps.
+- **UV-Preserving Botanical Dissection:** Exact Sutherland-Hodgman triangle clipping dissects the real scanned outer peel into 5 double-walled petals, woody pedicel stalk, and floral calyx tip while preserving 100% of the original photogrammetry UVs.
+- **Photographic Inner Macro PBR Maps:** 1024×1024 albedo, tangent-space normal, and roughness maps for the spongy fibrous endocarp pith, creamy peeled fruit flesh, and freshly sliced 3-carpel cross-section caps.
+- **Real Studio HDRI & Dynamic Soft Shadows:** Lit by Poly Haven's CC0 `photo_studio_01` HDRI via `PMREMGenerator` with `PCFSoftShadowMap` shadows and **Dark Studio**, **Daylight Studio**, and **Blueprint CAD** modes.
+
+## Asset Credits (CC0 Public Domain)
+- 3D Photogrammetry *Bananas* scan & 2K PBR maps: [Poly Haven](https://polyhaven.com/a/bananas) (CC0)
+- *Photo Studio 01* HDRI: [Poly Haven](https://polyhaven.com/a/photo_studio_01) (CC0)
