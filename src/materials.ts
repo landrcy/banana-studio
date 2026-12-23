@@ -25,7 +25,21 @@ function loadTex(
   flipY: boolean,
   maxAniso: number
 ): THREE.Texture {
-  const tex = loader.load(url);
+  loader.setCrossOrigin('anonymous');
+  const tex = loader.load(
+    url,
+    (loaded) => {
+      loaded.needsUpdate = true;
+    },
+    undefined,
+    () => {
+      const sep = url.includes('?') ? '&' : '?';
+      loader.load(`${url}${sep}t=${Date.now()}`, (retried) => {
+        tex.image = retried.image;
+        tex.needsUpdate = true;
+      });
+    }
+  );
   tex.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
   tex.wrapS = repeat ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping;
   tex.wrapT = repeat ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping;
